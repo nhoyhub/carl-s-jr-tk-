@@ -14,7 +14,7 @@
                 extend: {
                     fontFamily: { sans: ['Outfit', 'sans-serif'] },
                     colors: {
-                        brand: { 400: '#FACC5', 500: '#EAB308', 600: '#CA8A04' }, // Amber/Yellow
+                        brand: { 400: '#FACC15', 500: '#EAB308', 600: '#CA8A04' }, // Amber/Yellow (Fixed hex code typo #FACC5 -> #FACC15)
                         dark: { 800: '#1E1E1E', 900: '#121212', 950: '#0A0A0A' }
                     }
                 }
@@ -61,7 +61,8 @@
             </div>
             <div class="text-right">
                 <div class="bg-neutral-800/80 px-3 py-1.5 rounded-lg border border-neutral-700/50">
-                    <p class="text-[11px] font-bold text-brand-400 tracking-wide font-mono" id="current-clock">--:--</p>
+                    <!-- Added min-width to prevent jitter when seconds change -->
+                    <p class="text-[11px] font-bold text-brand-400 tracking-wide font-mono min-w-[60px]" id="current-clock">--:--:--</p>
                 </div>
             </div>
         </div>
@@ -185,6 +186,7 @@
                 timeZone: 'Asia/Phnom_Penh', 
                 hour: '2-digit', 
                 minute: '2-digit', 
+                second: '2-digit', // <--- ADDED SECONDS HERE
                 hour12: true 
             };
             
@@ -300,7 +302,7 @@
             const history = getHistory();
             const currentRecord = {
                 fullDate: window.currentDisplayDate, 
-                time: new Date().toLocaleTimeString('en-US', { timeZone: 'Asia/Phnom_Penh', hour: '2-digit', minute: '2-digit', hour12: true }),
+                time: new Date().toLocaleTimeString('en-US', { timeZone: 'Asia/Phnom_Penh', hour: '2-digit', minute: '2-digit', second:'2-digit', hour12: true }),
                 items: []
             };
 
